@@ -1,0 +1,588 @@
+# KhalilRobot.github.io
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Al-Khalil International Private School</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    html {
+      height: 100%;
+    }
+
+    #welcome-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    #robot-face {
+      width: 400px; /* Changed from 300px to 400px */
+      height: 400px; /* Changed from 300px to 400px */
+      margin-bottom: 30px;
+      animation: robotFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes robotFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes eyeBlink {
+      0%, 90%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+
+    @keyframes mouthTalk {
+      0%, 100% { width: 60px; }
+      50% { width: 80px; }
+    }
+
+    .robot-eye {
+      animation: eyeBlink 4s infinite;
+      transform-origin: center;
+    }
+
+    .robot-mouth {
+      animation: mouthTalk 2s ease-in-out infinite;
+    }
+
+    #welcome-text {
+      font-size: 32px;
+      font-weight: bold;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    #achievements-screen, #questions-screen {
+      display: none;
+      height: 100%;
+      flex-direction: column;
+    }
+
+    #header {
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    #header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    #achievements-container, #questions-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .achievement-card, .question-card {
+      padding: 20px;
+      margin-bottom: 15px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .achievement-card:hover, .question-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .achievement-text, .question-text {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 0;
+    }
+
+    .achievement-details, .answer-text {
+      font-size: 18px;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 2px solid rgba(255,255,255,0.3);
+      display: none;
+      line-height: 1.6;
+    }
+
+    .achievement-card.expanded .achievement-details,
+    .question-card.expanded .answer-text {
+      display: block;
+    }
+
+    .achievement-card.expanded, .question-card.expanded {
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+    }
+
+    /* Navigation Styles */
+    #navigation {
+      display: flex;
+      justify-content: center;
+      padding: 15px;
+      background-color: rgba(255,255,255,0.1);
+      border-top: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .nav-button {
+      padding: 10px 20px;
+      margin: 0 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .nav-button.active {
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+</head>
+<body>
+  <div id="welcome-screen">
+   <svg id="robot-face" viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+     <rect x="40" y="40" width="120" height="120" rx="10" fill="#4A5568" stroke="#2D3748" stroke-width="4" />
+     <rect class="robot-eye" x="60" y="70" width="30" height="30" rx="5" fill="#48BB78" />
+     <rect class="robot-eye" x="110" y="70" width="30" height="30" rx="5" fill="#48BB78" />
+     <rect class="robot-mouth" x="70" y="130" width="60" height="8" rx="4" fill="#48BB78" />
+     <circle cx="30" cy="100" r="8" fill="#CBD5E0" />
+     <circle cx="170" cy="100" r="8" fill="#CBD5E0" />
+     <rect x="20" y="20" width="8" height="30" fill="#718096" />
+     <rect x="172" y="20" width="8" height="30" fill="#718096" />
+     <circle cx="24" cy="15" r="6" fill="#F56565" />
+     <circle cx="176" cy="15" r="6" fill="#F56565" />
+   </svg>
+   <div id="welcome-text">
+    Hello and welcome! Press me
+   </div>
+  </div>
+  
+  <div id="achievements-screen">
+   <div id="header">
+    <h1>Achievements of Al-Khalil International Private School</h1>
+   </div>
+   <div id="achievements-container">
+    <div class="achievement-card" data-achievement="1">
+     <p class="achievement-text">Volunteering Achievements</p>
+     <div class="achievement-details">
+      <p>• Worker Support: We've launched multiple initiatives to support workers in the local community</p>
+      <p>• Ghaf Tree Planting: Our students participated in a campaign to plant national Ghaf trees</p>
+     </div>
+    </div>
+    <div class="achievement-card" data-achievement="2">
+     <p class="achievement-text">Technology Achievements</p>
+     <div class="achievement-details">
+      <p>• Interactive Robot Development: Like this robot you see in front of you!</p>
+      <p>• Interactive UAE Map: Lights up areas using distance sensors</p>
+     </div>
+    </div>
+    <div class="achievement-card" data-achievement="3">
+     <p class="achievement-text">Sports Achievements</p>
+     <div class="achievement-details">
+      <p>• Our students participated in sports competitions outside the school</p>
+      <p>• Our team won a prize of 20,000 UAE Dirhams</p>
+     </div>
+    </div>
+   </div>
+   <div id="navigation">
+    <div class="nav-button" id="nav-to-questions">FAQ</div>
+    <div class="nav-button active" id="nav-to-achievements">Achievements</div>
+   </div>
+  </div>
+  
+  <div id="questions-screen">
+   <div id="header">
+    <h1>Al-Khalil International Private School</h1>
+   </div>
+   <div id="questions-container">
+    <div class="question-card" data-question="1">
+     <p class="question-text">When do the final ministerial exams start?</p>
+     <p class="answer-text">On November 20, 2025</p>
+    </div>
+    <div class="question-card" data-question="2">
+     <p class="question-text">How can I access my son's or daughter's grades in formative assessments?</p>
+     <p class="answer-text">By opening the school's official website and logging in using your son's or daughter's KPS account</p>
+    </div>
+    <div class="question-card" data-question="3">
+     <p class="question-text">How can I contact the administration?</p>
+     <p class="answer-text">By calling this number: <a href="tel:0563307932">0563307932</a></p>
+    </div>
+    <div class="question-card" data-question="4">
+     <p class="question-text">Does the school have a website?</p>
+     <p class="answer-text">Yes, visit <a href="https://alkhalilschools.com/web/index.php" target="_blank" rel="noopener noreferrer">https://alkhalilschools.com/web/index.php</a></p>
+    </div>
+    <div class="question-card" data-question="5">
+     <p class="question-text">How do I register for school clubs?</p>
+     <p class="answer-text">By asking the club president</p>
+    </div>
+    <div class="question-card" data-question="6">
+     <p class="question-text">How do I submit complaints and suggestions?</p>
+     <p class="answer-text">By visiting <a href="https://alkhalilschools.com/web/complaints.php" target="_blank" rel="noopener noreferrer">https://alkhalilschools.com/web/complaints.php</a></p>
+    </div>
+   </div>
+   <div id="navigation">
+    <div class="nav-button active" id="nav-to-questions">FAQ</div>
+    <div class="nav-button" id="nav-to-achievements">Achievements</div>
+   </div>
+  </div>
+  
+  <script>
+    // Voice synthesis function - Speaks any text in English
+    function speakText(text) {
+      if ('speechSynthesis' in window) {
+        // Stop any ongoing speech
+        speechSynthesis.cancel();
+        
+        const utterance = new SpeechSynthesisUtterance();
+        utterance.text = text;
+        
+        // Always use English voice
+        const voices = speechSynthesis.getVoices();
+        const englishVoice = voices.find(voice => voice.lang.startsWith('en'));
+        
+        if (englishVoice) {
+          utterance.voice = englishVoice;
+        }
+        
+        utterance.rate = 0.9;
+        utterance.pitch = 1;
+        utterance.volume = 1;
+        
+        speechSynthesis.speak(utterance);
+      }
+    }
+
+    // Function to start repeating the welcome message every 5 seconds
+    let voiceInterval;
+
+    function startVoiceRepetition() {
+      // Clear any existing interval
+      if (voiceInterval) {
+        clearInterval(voiceInterval);
+      }
+      
+      // Speak immediately
+      speakText("Hello and welcome! Press me");
+      
+      // Set up repetition every 5 seconds
+      voiceInterval = setInterval(() => {
+        speakText("Hello and welcome! Press me");
+      }, 5000);
+    }
+
+    // Function to stop voice repetition
+    function stopVoiceRepetition() {
+      if (voiceInterval) {
+        clearInterval(voiceInterval);
+        voiceInterval = null;
+      }
+      
+      // Also stop any ongoing speech
+      if ('speechSynthesis' in window) {
+        speechSynthesis.cancel();
+      }
+    }
+
+    const defaultConfig = {
+      background_color: "#F7FAFC",
+      card_color: "#4299E1",
+      text_color: "#1A202C",
+      header_color: "#2B6CB0",
+      school_name: "Al-Khalil International Private School",
+      welcome_message: "Hello and welcome! Press me",
+      font_family: "Segoe UI",
+      font_size: 16
+    };
+
+    let inactivityTimer;
+    let welcomeMessageInterval;
+    const INACTIVITY_TIMEOUT = 20000;
+    const WELCOME_MESSAGE_INTERVAL = 5000;
+
+    async function onConfigChange(config) {
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      const cardColor = config.card_color || defaultConfig.card_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const headerColor = config.header_color || defaultConfig.header_color;
+      const schoolName = config.school_name || defaultConfig.school_name;
+      const welcomeMessage = config.welcome_message || defaultConfig.welcome_message;
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      const fontSize = config.font_size || defaultConfig.font_size;
+
+      document.body.style.fontFamily = `${fontFamily}, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif`;
+      document.body.style.fontSize = `${fontSize}px`;
+
+      document.getElementById('welcome-screen').style.backgroundColor = backgroundColor;
+      document.getElementById('welcome-text').style.color = textColor;
+      document.getElementById('welcome-text').style.fontSize = `${fontSize * 2}px`;
+      document.getElementById('welcome-text').textContent = welcomeMessage;
+
+      document.getElementById('achievements-screen').style.backgroundColor = backgroundColor;
+      document.getElementById('questions-screen').style.backgroundColor = backgroundColor;
+      
+      document.getElementById('header').style.backgroundColor = headerColor;
+      document.getElementById('header').style.color = '#FFFFFF';
+      
+      document.querySelectorAll('#header h1').forEach(header => {
+        header.style.fontSize = `${fontSize * 1.75}px`;
+      });
+
+      const achievementCards = document.querySelectorAll('.achievement-card');
+      achievementCards.forEach(card => {
+        card.style.backgroundColor = cardColor;
+        card.style.color = '#FFFFFF';
+        const achievementText = card.querySelector('.achievement-text');
+        const achievementDetails = card.querySelector('.achievement-details');
+        achievementText.style.fontSize = `${fontSize * 1.25}px`;
+        achievementDetails.style.fontSize = `${fontSize * 1.125}px`;
+      });
+
+      const questionCards = document.querySelectorAll('.question-card');
+      questionCards.forEach(card => {
+        card.style.backgroundColor = cardColor;
+        card.style.color = '#FFFFFF';
+        const questionText = card.querySelector('.question-text');
+        const answerText = card.querySelector('.answer-text');
+        questionText.style.fontSize = `${fontSize * 1.25}px`;
+        answerText.style.fontSize = `${fontSize * 1.125}px`;
+      });
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.card_color || defaultConfig.card_color,
+              set: (value) => {
+                config.card_color = value;
+                window.elementSdk.setConfig({ card_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.header_color || defaultConfig.header_color,
+              set: (value) => {
+                config.header_color = value;
+                window.elementSdk.setConfig({ header_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["school_name", config.school_name || defaultConfig.school_name],
+          ["welcome_message", config.welcome_message || defaultConfig.welcome_message]
+        ])
+      });
+    }
+
+    function showWelcomeScreen() {
+      document.getElementById('welcome-screen').style.display = 'flex';
+      document.getElementById('achievements-screen').style.display = 'none';
+      document.getElementById('questions-screen').style.display = 'none';
+      startWelcomeMessageLoop();
+      
+      // Start voice repetition when showing welcome screen
+      startVoiceRepetition();
+    }
+
+    function showAchievementsScreen() {
+      document.getElementById('welcome-screen').style.display = 'none';
+      document.getElementById('achievements-screen').style.display = 'flex';
+      document.getElementById('questions-screen').style.display = 'none';
+      stopWelcomeMessageLoop();
+      resetInactivityTimer();
+      
+      // Update navigation buttons
+      document.querySelectorAll('.nav-button').forEach(button => {
+        button.classList.remove('active');
+      });
+      document.querySelectorAll('#nav-to-achievements').forEach(button => {
+        button.classList.add('active');
+      });
+      
+      // Stop voice repetition when leaving welcome screen
+      stopVoiceRepetition();
+    }
+
+    function showQuestionsScreen() {
+      document.getElementById('welcome-screen').style.display = 'none';
+      document.getElementById('achievements-screen').style.display = 'none';
+      document.getElementById('questions-screen').style.display = 'flex';
+      stopWelcomeMessageLoop();
+      resetInactivityTimer();
+      
+      // Update navigation buttons
+      document.querySelectorAll('.nav-button').forEach(button => {
+        button.classList.remove('active');
+      });
+      document.querySelectorAll('#nav-to-questions').forEach(button => {
+        button.classList.add('active');
+      });
+      
+      // Stop voice repetition when leaving welcome screen
+      stopVoiceRepetition();
+    }
+
+    function startWelcomeMessageLoop() {
+      const welcomeText = document.getElementById('welcome-text');
+      welcomeMessageInterval = setInterval(() => {
+        welcomeText.style.opacity = '0';
+        setTimeout(() => {
+          welcomeText.style.opacity = '1';
+        }, 200);
+      }, WELCOME_MESSAGE_INTERVAL);
+    }
+
+    function stopWelcomeMessageLoop() {
+      if (welcomeMessageInterval) {
+        clearInterval(welcomeMessageInterval);
+      }
+    }
+
+    function resetInactivityTimer() {
+      if (inactivityTimer) {
+        clearTimeout(inactivityTimer);
+      }
+      inactivityTimer = setTimeout(() => {
+        const expandedCards = document.querySelectorAll('.achievement-card.expanded, .question-card.expanded');
+        expandedCards.forEach(card => card.classList.remove('expanded'));
+        showWelcomeScreen();
+      }, INACTIVITY_TIMEOUT);
+    }
+
+    // Initialize the application
+    function init() {
+      // Wait for voices to be loaded
+      if ('speechSynthesis' in window) {
+        speechSynthesis.onvoiceschanged = () => {
+          // Voices are now loaded
+        };
+      }
+      
+      // Set up existing event listeners
+      document.getElementById('welcome-screen').addEventListener('click', () => {
+        showAchievementsScreen();
+      });
+
+      document.querySelectorAll('.achievement-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const wasExpanded = card.classList.contains('expanded');
+          document.querySelectorAll('.achievement-card').forEach(c => c.classList.remove('expanded'));
+          if (!wasExpanded) {
+            card.classList.add('expanded');
+          }
+          
+          // Speak the achievement text when clicked
+          const achievementText = card.querySelector('.achievement-text').textContent;
+          const achievementDetails = card.querySelector('.achievement-details').textContent;
+          speakText(achievementText + ". " + achievementDetails);
+          
+          resetInactivityTimer();
+        });
+      });
+
+      document.querySelectorAll('.question-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const wasExpanded = card.classList.contains('expanded');
+          document.querySelectorAll('.question-card').forEach(c => c.classList.remove('expanded'));
+          if (!wasExpanded) {
+            card.classList.add('expanded');
+          }
+          
+          // Speak the question and answer when clicked
+          const questionText = card.querySelector('.question-text').textContent;
+          const answerText = card.querySelector('.answer-text').textContent;
+          speakText(questionText + ". " + answerText);
+          
+          resetInactivityTimer();
+        });
+      });
+
+      // Navigation event listeners
+      document.querySelectorAll('#nav-to-achievements').forEach(button => {
+        button.addEventListener('click', () => {
+          showAchievementsScreen();
+        });
+      });
+
+      document.querySelectorAll('#nav-to-questions').forEach(button => {
+        button.addEventListener('click', () => {
+          showQuestionsScreen();
+        });
+      });
+
+      document.getElementById('achievements-screen').addEventListener('click', (e) => {
+        if (e.target.id === 'achievements-screen' || e.target.id === 'achievements-container') {
+          resetInactivityTimer();
+        }
+      });
+
+      document.getElementById('questions-screen').addEventListener('click', (e) => {
+        if (e.target.id === 'questions-screen' || e.target.id === 'questions-container') {
+          resetInactivityTimer();
+        }
+      });
+
+      showWelcomeScreen();
+      onConfigChange(defaultConfig);
+    }
+
+    // Start the application when the page loads
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+  <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99914bba17bf610e',t:'MTc2MjIyOTc4NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+</body>
+</html>
